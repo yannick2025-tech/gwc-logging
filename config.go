@@ -80,7 +80,6 @@ func DefaultConfig() *Config {
 // LoadConfig loads configuration from file
 func LoadConfig(path string) *Config {
 	absPath := projectroot.ResolvePath(path)
-	fmt.Println("absPath = ", absPath)
 
 	// 加载默认配置
 	cfg := DefaultConfig()

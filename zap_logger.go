@@ -1,6 +1,7 @@
 package logging
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 
@@ -205,4 +206,16 @@ func (l *ZapLogger) WithFields(fields ...Field) Logger {
 
 func (l *ZapLogger) RawLog() any {
 	return l.logger
+}
+
+// InitFromConfig initializes the global logger from a configuration file.
+func InitFromConfig(path string) Logger {
+	cfg := LoadConfig(path)
+
+	logger, err := NewZapLogger(cfg)
+	if err != nil {
+		panic(fmt.Errorf("failed to create zap logger: %w", err))
+	}
+
+	return logger
 }
